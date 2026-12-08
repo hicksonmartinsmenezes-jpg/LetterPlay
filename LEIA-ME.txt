@@ -1,9 +1,0 @@
-LATTERPLAY - Trabalho Integrado de Programacao III
-
-Rede de avaliacao de jogos (estilo Letterboxd, para games).
-PHP puro com Orientacao a Objetos + MySQL.
-JavaScript apenas para melhorar as telas (validacao, estrelas, busca, confirmacao).
-
-Cada arquivo tem, em comentarios, o que deve fazer.
-Entidades: Usuario, Genero, Jogo, Avaliacao.
-Rodar no XAMPP: copiar a pasta para htdocs/latterplay.
