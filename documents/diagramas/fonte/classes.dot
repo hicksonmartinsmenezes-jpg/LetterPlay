@@ -1,0 +1,53 @@
+digraph Classes {
+  rankdir=LR; nodesep=0.7; ranksep=1.6; fontname="DejaVu Sans"; splines=spline;
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowhead=none, penwidth=1.2];
+
+  Genero [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD><B>Genero</B></TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">- id : int</TD></TR><TR><TD ALIGN="LEFT">- nome : string</TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">+ getters / setters</TD></TR>
+    <TR><TD ALIGN="LEFT">+ listar() : array</TD></TR></TABLE>>];
+
+  Jogo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD><B>Jogo</B></TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">- id : int</TD></TR><TR><TD ALIGN="LEFT">- titulo : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- ano : int</TD></TR><TR><TD ALIGN="LEFT">- descricao : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- idGenero : int</TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">+ getters / setters</TD></TR>
+    <TR><TD ALIGN="LEFT">+ inserir() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ listar() : array</TD></TR>
+    <TR><TD ALIGN="LEFT">+ buscarPorId(id) : Jogo</TD></TR>
+    <TR><TD ALIGN="LEFT">+ atualizar() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ excluir(id) : bool</TD></TR></TABLE>>];
+
+  Avaliacao [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD><B>Avaliacao</B></TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">- id : int</TD></TR><TR><TD ALIGN="LEFT">- idUsuario : int</TD></TR>
+    <TR><TD ALIGN="LEFT">- idJogo : int</TD></TR><TR><TD ALIGN="LEFT">- nota : int</TD></TR>
+    <TR><TD ALIGN="LEFT">- comentario : string</TD></TR><TR><TD ALIGN="LEFT">- status : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- data : string</TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">+ getters / setters</TD></TR>
+    <TR><TD ALIGN="LEFT">+ inserir() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ atualizar() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ buscarPorUsuarioEJogo(idUsuario, idJogo) : Avaliacao</TD></TR>
+    <TR><TD ALIGN="LEFT">+ listarPorJogo(idJogo) : array</TD></TR>
+    <TR><TD ALIGN="LEFT">+ listarPorUsuario(idUsuario) : array</TD></TR>
+    <TR><TD ALIGN="LEFT">+ rankingPorMedia() : array</TD></TR>
+    <TR><TD ALIGN="LEFT">+ quantidadePorGenero() : array</TD></TR></TABLE>>];
+
+  Usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD><B>Usuario</B></TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">- id : int</TD></TR><TR><TD ALIGN="LEFT">- nome : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- email : string</TD></TR><TR><TD ALIGN="LEFT">- senha : string</TD></TR>
+    <TR><TD ALIGN="LEFT">- tipo : string</TD></TR><HR/>
+    <TR><TD ALIGN="LEFT">+ getters / setters</TD></TR>
+    <TR><TD ALIGN="LEFT">+ inserir() : bool</TD></TR>
+    <TR><TD ALIGN="LEFT">+ buscarPorEmail(email) : Usuario</TD></TR>
+    <TR><TD ALIGN="LEFT">+ login(email, senha) : bool</TD></TR></TABLE>>];
+
+  {rank=same; Jogo; Usuario}
+  Genero -> Jogo [taillabel="1", headlabel="*", labeldistance=2.2, label=" classifica "];
+  Jogo -> Avaliacao [taillabel="1", headlabel="*", labeldistance=2.2, label=" recebe "];
+  Usuario -> Avaliacao [taillabel="1", headlabel="*", labeldistance=2.2, label=" faz "];
+}

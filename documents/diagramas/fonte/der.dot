@@ -1,0 +1,42 @@
+digraph DER {
+  rankdir=LR; nodesep=0.7; ranksep=1.5; fontname="DejaVu Sans"; splines=spline;
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, dir=both, arrowtail=tee, arrowhead=crowodot, penwidth=1.3, labeldistance=0];
+
+  genero [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD BGCOLOR="#233652" COLSPAN="2"><FONT COLOR="white"><B>GENERO</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><U>id</U></TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">nome</TD></TR></TABLE>>];
+
+  jogo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD BGCOLOR="#233652" COLSPAN="2"><FONT COLOR="white"><B>JOGO</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><U>id</U></TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">titulo</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">ano</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">descricao</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">id_genero</TD></TR></TABLE>>];
+
+  avaliacao [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD BGCOLOR="#233652" COLSPAN="2"><FONT COLOR="white"><B>AVALIACAO</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><U>id</U></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">id_usuario</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">id_jogo</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">nota</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">comentario</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">status</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">data</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UK</B></TD><TD ALIGN="LEFT">(id_usuario, id_jogo)</TD></TR></TABLE>>];
+
+  usuario [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF2F8" COLOR="#233652">
+    <TR><TD BGCOLOR="#233652" COLSPAN="2"><FONT COLOR="white"><B>USUARIO</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><U>id</U></TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">nome</TD></TR>
+    <TR><TD ALIGN="LEFT"><B>UK</B></TD><TD ALIGN="LEFT">email</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">senha</TD></TR>
+    <TR><TD></TD><TD ALIGN="LEFT">tipo</TD></TR></TABLE>>];
+
+  {rank=same; jogo; usuario}
+  genero -> jogo [xlabel="classifica"];
+  jogo -> avaliacao [xlabel="recebe"];
+  usuario -> avaliacao [xlabel="faz"];
+}
